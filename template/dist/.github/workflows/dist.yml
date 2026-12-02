@@ -1,0 +1,85 @@
+name: Publish dist
+
+env:
+    SOURCE_BRANCH: &source_branch 'main'
+    DIST_BRANCH: 'dist'
+    PROJECT_PATH: &project_path '**' # Use ** for the repository root or append /** to a project directory.
+    OUTPUT_DIR: 'dist' # Relative to the project directory.
+    NODE_VERSION: '22'
+    INSTALL_COMMAND: 'npm ci'
+    BUILD_COMMAND: 'npm run build'
+
+on:
+    push:
+        branches: [*source_branch]
+        paths: [*project_path]
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: publish-dist
+    cancel-in-progress: false
+    queue: single
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check branches
+              shell: bash
+              run: |
+                  if [[ "$GITHUB_REF" != "refs/heads/$SOURCE_BRANCH" ]]; then
+                      echo "::error::Run this workflow from the source branch ($SOURCE_BRANCH)."
+                      exit 1
+                  fi
+
+                  if [[ "$SOURCE_BRANCH" == "$DIST_BRANCH" || ! "$DIST_BRANCH" =~ ^[a-zA-Z0-9][a-zA-Z0-9._/-]*$ ]] ||
+                     ! git check-ref-format "refs/heads/$DIST_BRANCH"; then
+                      echo '::error::The dist branch must have a valid name and differ from the source branch.'
+                      exit 1
+                  fi
+
+            - name: Checkout
+              uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v6
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  package-manager-cache: false
+
+            - name: Install and build
+              id: build
+              shell: bash
+              run: |
+                  cd -- "$(dirname -- "$PROJECT_PATH")"
+                  bash -eo pipefail -c "$INSTALL_COMMAND"
+                  bash -eo pipefail -c "$BUILD_COMMAND"
+
+                  # The deploy action expects a repository-relative path. Reject the project root to avoid publishing source files.
+                  workspace=$(realpath -- "$GITHUB_WORKSPACE")
+                  project=$(pwd -P)
+                  output=$(realpath -m -- "$OUTPUT_DIR")
+                  folder=${output#"$workspace"/}
+                  if [[ -z "$OUTPUT_DIR" || "$OUTPUT_DIR" == /* || "$output" != "$project/"* ||
+                        "$output" != "$workspace/"* || ! "$folder" =~ ^[a-zA-Z0-9._/-]+$ ||
+                        ! -f "$output/index.html" ]]; then
+                      echo '::error::The output directory must be a project subdirectory, have no spaces, and contain index.html.'
+                      exit 1
+                  fi
+                  printf 'folder=%s\n' "$folder" >> "$GITHUB_OUTPUT"
+
+            - name: Publish to dist branch
+              # Pin v4. The initial publish creates an orphan branch; later publishes preserve its history.
+              uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445
+              with:
+                  token: ${{ github.token }}
+                  branch: ${{ env.DIST_BRANCH }}
+                  folder: ${{ steps.build.outputs.folder }}
+                  clean: true
+                  single-commit: false
+                  force: false
