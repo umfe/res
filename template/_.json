@@ -25,6 +25,11 @@
         "CLAUDE.md"
       ]
     },
+    "dist": {
+      "files": [
+        ".github/workflows/dist.yml"
+      ]
+    },
     "gitignore-node": {
       "files": [
         ".gitignore"
