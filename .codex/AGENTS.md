@@ -1,41 +1,9 @@
-## Agent 使用规范
+# File Editing
 
-### 基本原则
-
-- 优先选择简单、可维护的方案，避免过度设计。
-- 在修改前先理解现有结构与约定，不盲目改动。
-- 仅针对当前任务做最小必要修改，避免顺手重构无关内容。
-- 保持与现有代码风格、命名方式、格式一致。
-- 只在必要时添加注释，重点说明不直观的逻辑。
-- 非必要不引入新的依赖或工具。
-- 如果项目有测试或校验流程，修改后应运行相关检查。
-- 遇到不明确的地方，做出合理假设并简要说明。
-- 未经明确要求，不删除文件或覆盖用户已有内容。
-
-### 联网与信息获取
-
-- 每次用户提问时，应优先考虑调用联网工具进行检索。
-- 对于涉及最新信息、事实核验、技术文档、版本差异、API 行为、价格、政策或新闻等内容，必须联网确认。
-- 尽可能进行多源搜索与交叉验证，避免依赖单一来源。
-- 在回答中引用外部信息时，应尽量提供来源依据或可追溯信息。
-
-### 澄清与询问机制
-
-- 如果用户问题存在模糊、歧义或上下文不足，必须先询问再执行。
-- 对可能影响结果的关键前提（环境、版本、目标、约束等），应主动确认。
-- 使用 IDE 系统内置的“询问模式”与用户交互。
-- 每次提问时，应提供结构化选项以帮助用户快速选择。
-- 所有询问选项中，**必须包含一个允许用户自由输入想法的选项**（如：“其他 / 自定义输入”）。
-- 在未完成澄清前，不执行可能产生较大影响或不可逆的操作。
-
-### 上下文获取
-
-- 同目录下的 `CONTEXT.md` 包含当前目录/项目的具体信息（子项目说明、依赖关系等），开始工作前应先读取。
-- 子目录如果有自己的 `AGENTS.md` 或 `CLAUDE.md`，包含该子项目的详细开发规范，进入对应子项目工作时应先读取。
-
-### 特殊逻辑注释规范
-
-- 如果某段代码是为了修复特定 bug、处理边界情况、或避免某种循环/冲突而写的，**必须在旁边写注释说明原因**。
-- 对于可读性较差或逻辑不太明显的代码，也应主动添加注释帮助理解。
-- 注释应简要说清"为什么这样写"而不只是"做了什么"，让后续维护者能理解意图。
-- 注释语言跟随当前对话语言：用户使用中文对话则写中文注释，否则写英文注释。
+- Make manual edits to file contents only by calling the native `apply_patch` tool directly so the changes are visible in the interface.
+- Never edit file contents through a terminal or shell, even if the native tool is unavailable. Never invoke `apply_patch` through a terminal or shell, including via `codex --codex-run-as-apply-patch`.
+- If the native tool is unavailable or cannot make the edit, explain the blocker to the user and stop. Do not use the terminal as a fallback.
+- The terminal may be used to read files, search, and run tests. Standard tools may be used for formatting, code generation, and dependency management. Do not use these tools to bypass `apply_patch` for manual edits.
+- When the user explicitly requests copying a file first and patching it afterward, the terminal may copy the source file unchanged to the requested destination. Overwrite an existing file only when the user explicitly requests it. Make all subsequent adaptations with the native `apply_patch` tool. Do not start the copy if the native tool is unavailable.
+- Binary files may be deleted through the terminal when authorized. Delete text files only with the native `apply_patch` tool.
+- Do not skip a native `apply_patch` call merely because the target appears to be outside the workspace. Call the native tool directly and report the actual result, including any permission error.
