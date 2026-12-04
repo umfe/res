@@ -62,6 +62,7 @@
     "template/cover/.vscode/settings.json",
     "template/cover/AGENTS.md",
     "template/cover/CLAUDE.md",
+    "template/dist/.github/workflows/dist.yml",
     "template/gitignore-node/.gitignore",
     "template/gpl-3.0/LICENSE",
     "template/mit/LICENSE",
@@ -275,6 +276,7 @@
         "apache-2.0",
         "bsd-3-clause",
         "cover",
+        "dist",
         "gitignore-node",
         "gpl-3.0",
         "mit",
@@ -334,6 +336,24 @@
       "files": [
         "extensions.json",
         "settings.json"
+      ]
+    },
+    "template/dist": {
+      "dirs": [
+        ".github"
+      ],
+      "files": []
+    },
+    "template/dist/.github": {
+      "dirs": [
+        "workflows"
+      ],
+      "files": []
+    },
+    "template/dist/.github/workflows": {
+      "dirs": [],
+      "files": [
+        "dist.yml"
       ]
     },
     "template/gitignore-node": {
