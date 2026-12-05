@@ -1,0 +1,55 @@
+name: Build JAR
+
+env:
+    SOURCE_BRANCH: &source_branch 'main'
+    PROJECT_PATH: &project_path '**' # Use ** for the repository root or append /** to a project directory.
+    JAVA_DISTRIBUTION: 'temurin'
+    JAVA_VERSION: '17'
+    BUILD_COMMAND: 'bash ./mvnw -B clean package'
+    ARTIFACT_NAME: 'jar'
+    ARTIFACT_PATH: 'target/*.jar' # Relative to the project directory.
+
+on:
+    push:
+        branches: [*source_branch]
+        paths:
+            - *project_path
+            - '.github/workflows/jar.yml'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+
+            - name: Resolve project directory
+              id: project
+              shell: bash
+              run: printf 'dir=%s\n' "$(dirname -- "$PROJECT_PATH")" >> "$GITHUB_OUTPUT"
+
+            - name: Setup Java
+              uses: actions/setup-java@v5
+              with:
+                  distribution: ${{ env.JAVA_DISTRIBUTION }}
+                  java-version: ${{ env.JAVA_VERSION }}
+                  cache: maven
+                  cache-dependency-path: ${{ steps.project.outputs.dir }}/pom.xml
+
+            - name: Build JAR
+              working-directory: ${{ steps.project.outputs.dir }}
+              shell: bash
+              run: bash -eo pipefail -c "$BUILD_COMMAND"
+
+            - name: Upload JAR
+              uses: actions/upload-artifact@v4
+              with:
+                  name: ${{ env.ARTIFACT_NAME }}
+                  path: ${{ steps.project.outputs.dir }}/${{ env.ARTIFACT_PATH }}
+                  if-no-files-found: error

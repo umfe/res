@@ -12,7 +12,9 @@ env:
 on:
     push:
         branches: [*source_branch]
-        paths: [*project_path]
+        paths:
+            - *project_path
+            - '.github/workflows/dist.yml'
     workflow_dispatch:
 
 permissions:
