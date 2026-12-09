@@ -40,6 +40,11 @@
         "LICENSE"
       ]
     },
+    "jar": {
+      "files": [
+        ".github/workflows/jar.yml"
+      ]
+    },
     "mit": {
       "files": [
         "LICENSE"
