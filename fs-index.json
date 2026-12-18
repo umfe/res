@@ -66,6 +66,7 @@
     "template/dist/.github/workflows/dist.yml",
     "template/gitignore-node/.gitignore",
     "template/gpl-3.0/LICENSE",
+    "template/jar-artifact/.github/workflows/jar-artifact.yml",
     "template/jar/.github/workflows/jar.yml",
     "template/mit/LICENSE",
     "template/npm-publish/.github/workflows/publish.yml",
@@ -289,6 +290,7 @@
         "gitignore-node",
         "gpl-3.0",
         "jar",
+        "jar-artifact",
         "mit",
         "npm-publish",
         "pnpm-publish",
@@ -383,6 +385,24 @@
         ".github"
       ],
       "files": []
+    },
+    "template/jar-artifact": {
+      "dirs": [
+        ".github"
+      ],
+      "files": []
+    },
+    "template/jar-artifact/.github": {
+      "dirs": [
+        "workflows"
+      ],
+      "files": []
+    },
+    "template/jar-artifact/.github/workflows": {
+      "dirs": [],
+      "files": [
+        "jar-artifact.yml"
+      ]
     },
     "template/jar/.github": {
       "dirs": [

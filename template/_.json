@@ -45,6 +45,11 @@
         ".github/workflows/jar.yml"
       ]
     },
+    "jar-artifact": {
+      "files": [
+        ".github/workflows/jar-artifact.yml"
+      ]
+    },
     "mit": {
       "files": [
         "LICENSE"
