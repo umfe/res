@@ -2,9 +2,10 @@
 
 ## 同步规则
 
-- `template/cover/AGENTS.md` 必须时刻保持与根目录 `AGENTS.md` 内容一致。
-- `.agents/skills/dev-guidelines/SKILL.md` 内嵌的规范原文必须时刻保持与根目录 `AGENTS.md` 内容一致。
-- 每次修改根目录 `AGENTS.md` 后，须将相同内容同步到 `template/cover/AGENTS.md` 和 `.agents/skills/dev-guidelines/SKILL.md` 的内嵌原文部分。
+- `template/cover/AGENTS.md` 必须时刻保持与根目录 `AGENTS.md` 逐字一致。
+- `.agents/skills/dev-guidelines/SKILL.md` 的「规范原文」一节用外层代码块（围栏为四个反引号加 `markdown`）嵌套根目录 `AGENTS.md` 全文；代码块内的内容必须时刻保持与根目录 `AGENTS.md` 逐字一致，外层围栏本身不属于原文，标题层级也不得为嵌套而改动。
+- 每次修改根目录 `AGENTS.md` 后，须将相同内容同步到 `template/cover/AGENTS.md`，并替换 `.agents/skills/dev-guidelines/SKILL.md` 代码块内的原文（保留外层围栏与技能自身的适配说明不动）。
+- 若根目录 `AGENTS.md` 原文将来包含四个或更多连续反引号，外层围栏须加长到超过原文中最长的反引号串，避免代码块被提前闭合。
 
 ## Actions 引用规则
 
