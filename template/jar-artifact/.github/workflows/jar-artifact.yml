@@ -1,4 +1,4 @@
-name: Build JAR artifact
+name: Build JAR Artifact
 
 env:
     SOURCE_BRANCH: &source_branch 'main'
