@@ -75,22 +75,24 @@ jobs:
                   path: ${{ steps.project.outputs.dir }}/${{ env.ARTIFACT_PATH }}
                   if-no-files-found: error
 
-            - name: Publish to jar branch
+            - name: Stage jar files
               shell: bash
-              env:
-                  GITHUB_TOKEN: ${{ github.token }}
               run: |
-                  stage=$(mktemp -d)
+                  stage="$GITHUB_WORKSPACE/.jar-stage"
+                  mkdir -p "$stage"
                   jar=$(ls "${{ steps.project.outputs.dir }}"/target/*.jar)
                   cp "$jar" "$stage/$APP_JAR_NAME"
                   cd "$stage"
                   sha256sum "$APP_JAR_NAME" > SHA256SUMS
                   printf 'source=%s\nbuilt=%s\n' "$GITHUB_SHA" "$(date -u +%FT%TZ)" > BUILD_INFO
-                  git init -q -b "$JAR_BRANCH"
-                  git config user.name 'github-actions[bot]'
-                  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-                  git add "$APP_JAR_NAME" SHA256SUMS BUILD_INFO
-                  git commit -qm "build: $GITHUB_SHA"
-                  auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
-                  git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $auth" \
-                      push --force "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:$JAR_BRANCH"
+
+            - name: Publish to jar branch
+              # Same deploy action as the dist template; single-commit keeps only the latest build.
+              uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445
+              with:
+                  token: ${{ github.token }}
+                  branch: ${{ env.JAR_BRANCH }}
+                  folder: .jar-stage
+                  clean: true
+                  single-commit: true
+                  force: true
