@@ -1,4 +1,4 @@
-name: Publish jar
+name: Publish JAR
 
 env:
     SOURCE_BRANCH: &source_branch 'main'
