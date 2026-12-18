@@ -87,7 +87,7 @@ jobs:
                   printf 'source=%s\nbuilt=%s\n' "$GITHUB_SHA" "$(date -u +%FT%TZ)" > BUILD_INFO
 
             - name: Publish to jar branch
-              # Same deploy action as the dist template; single-commit keeps only the latest build.
+              # Pin v4. Single-commit publish: the jar branch always holds only the latest build.
               uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445
               with:
                   token: ${{ github.token }}
