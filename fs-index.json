@@ -1,5 +1,6 @@
 {
   "allFiles": [
+    ".agents/skills/dev-guidelines/SKILL.md",
     ".agents/skills/git-commit/SKILL.md",
     ".agents/skills/git-commit/references/commit-message-prompt.md",
     ".claude/settings.local.json",
@@ -136,9 +137,16 @@
     },
     ".agents/skills": {
       "dirs": [
+        "dev-guidelines",
         "git-commit"
       ],
       "files": []
+    },
+    ".agents/skills/dev-guidelines": {
+      "dirs": [],
+      "files": [
+        "SKILL.md"
+      ]
     },
     ".agents/skills/git-commit": {
       "dirs": [
