@@ -3,7 +3,8 @@
 ## 同步规则
 
 - `template/cover/AGENTS.md` 必须时刻保持与根目录 `AGENTS.md` 内容一致。
-- 每次修改根目录 `AGENTS.md` 后，须将相同内容同步到 `template/cover/AGENTS.md`。
+- `.agents/skills/dev-guidelines/SKILL.md` 内嵌的规范原文必须时刻保持与根目录 `AGENTS.md` 内容一致。
+- 每次修改根目录 `AGENTS.md` 后，须将相同内容同步到 `template/cover/AGENTS.md` 和 `.agents/skills/dev-guidelines/SKILL.md` 的内嵌原文部分。
 
 ## Actions 引用规则
 
