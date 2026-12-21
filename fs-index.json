@@ -3,6 +3,102 @@
     ".agents/skills/dev-guidelines/SKILL.md",
     ".agents/skills/git-commit/SKILL.md",
     ".agents/skills/git-commit/references/commit-message-prompt.md",
+    ".agents/skills/impeccable/LICENSE",
+    ".agents/skills/impeccable/SKILL.md",
+    ".agents/skills/impeccable/agents/impeccable-asset-producer.md",
+    ".agents/skills/impeccable/agents/impeccable-documenter.md",
+    ".agents/skills/impeccable/agents/impeccable-finish-reviewer.md",
+    ".agents/skills/impeccable/agents/impeccable-manual-edit-applier.md",
+    ".agents/skills/impeccable/agents/impeccable-motion-reviewer.md",
+    ".agents/skills/impeccable/dsh-plugin/README.md",
+    ".agents/skills/impeccable/dsh-plugin/cordis.patch.yml",
+    ".agents/skills/impeccable/dsh-plugin/icon.svg",
+    ".agents/skills/impeccable/dsh-plugin/index.js",
+    ".agents/skills/impeccable/dsh-plugin/locale/en.json",
+    ".agents/skills/impeccable/dsh-plugin/package.json",
+    ".agents/skills/impeccable/hermes-plugin/__init__.py",
+    ".agents/skills/impeccable/hermes-plugin/plugin.yaml",
+    ".agents/skills/impeccable/pi-extension/index.js",
+    ".agents/skills/impeccable/reference/adapt.md",
+    ".agents/skills/impeccable/reference/adapt.native.md",
+    ".agents/skills/impeccable/reference/android.md",
+    ".agents/skills/impeccable/reference/animate.md",
+    ".agents/skills/impeccable/reference/audit.md",
+    ".agents/skills/impeccable/reference/audit.native.md",
+    ".agents/skills/impeccable/reference/bolder.md",
+    ".agents/skills/impeccable/reference/clarify.md",
+    ".agents/skills/impeccable/reference/colorize.md",
+    ".agents/skills/impeccable/reference/component-review.md",
+    ".agents/skills/impeccable/reference/craft-floor.md",
+    ".agents/skills/impeccable/reference/craft.md",
+    ".agents/skills/impeccable/reference/critique-rubric.md",
+    ".agents/skills/impeccable/reference/critique.md",
+    ".agents/skills/impeccable/reference/delight.md",
+    ".agents/skills/impeccable/reference/distill.md",
+    ".agents/skills/impeccable/reference/doctor.md",
+    ".agents/skills/impeccable/reference/document.md",
+    ".agents/skills/impeccable/reference/extract.md",
+    ".agents/skills/impeccable/reference/generate.md",
+    ".agents/skills/impeccable/reference/harden.md",
+    ".agents/skills/impeccable/reference/hooks.md",
+    ".agents/skills/impeccable/reference/init.md",
+    ".agents/skills/impeccable/reference/ios.md",
+    ".agents/skills/impeccable/reference/layout.md",
+    ".agents/skills/impeccable/reference/live-setup.md",
+    ".agents/skills/impeccable/reference/live.md",
+    ".agents/skills/impeccable/reference/mode-operate.md",
+    ".agents/skills/impeccable/reference/mode-persuade.md",
+    ".agents/skills/impeccable/reference/mode-read.md",
+    ".agents/skills/impeccable/reference/new-work-comp.md",
+    ".agents/skills/impeccable/reference/new-work-world.md",
+    ".agents/skills/impeccable/reference/new-work.md",
+    ".agents/skills/impeccable/reference/onboard.md",
+    ".agents/skills/impeccable/reference/operate.md",
+    ".agents/skills/impeccable/reference/optimize.md",
+    ".agents/skills/impeccable/reference/overdrive.md",
+    ".agents/skills/impeccable/reference/polish.md",
+    ".agents/skills/impeccable/reference/quieter.md",
+    ".agents/skills/impeccable/reference/region-map.md",
+    ".agents/skills/impeccable/reference/routing.md",
+    ".agents/skills/impeccable/reference/shape.md",
+    ".agents/skills/impeccable/reference/typeset.md",
+    ".agents/skills/impeccable/reference/visualize.md",
+    ".agents/skills/impeccable/scripts/VERSION",
+    ".agents/skills/impeccable/scripts/command-metadata.json",
+    ".agents/skills/impeccable/scripts/data/font-index-failures.json",
+    ".agents/skills/impeccable/scripts/data/font-index.json",
+    ".agents/skills/impeccable/scripts/engine-checksums.txt",
+    ".agents/skills/impeccable/scripts/impeccable",
+    ".agents/skills/impeccable/scripts/impeccable.cmd",
+    ".agents/skills/impeccable/scripts/live-browser-dom.js",
+    ".agents/skills/impeccable/scripts/live-browser-ignores.js",
+    ".agents/skills/impeccable/scripts/live-browser-session.js",
+    ".agents/skills/impeccable/scripts/live-browser.js",
+    ".agents/skills/impeccable/scripts/modern-screenshot.umd.js",
+    ".agents/skills/playwright-generate-test/LICENSE",
+    ".agents/skills/playwright-generate-test/SKILL.md",
+    ".agents/skills/spring-boot-testing/LICENSE",
+    ".agents/skills/spring-boot-testing/SKILL.md",
+    ".agents/skills/spring-boot-testing/references/assertj-basics.md",
+    ".agents/skills/spring-boot-testing/references/assertj-collections.md",
+    ".agents/skills/spring-boot-testing/references/context-caching.md",
+    ".agents/skills/spring-boot-testing/references/datajpatest.md",
+    ".agents/skills/spring-boot-testing/references/failsafe-integration-tests.md",
+    ".agents/skills/spring-boot-testing/references/instancio.md",
+    ".agents/skills/spring-boot-testing/references/mockitobean.md",
+    ".agents/skills/spring-boot-testing/references/mockmvc-classic.md",
+    ".agents/skills/spring-boot-testing/references/mockmvc-tester.md",
+    ".agents/skills/spring-boot-testing/references/restclienttest.md",
+    ".agents/skills/spring-boot-testing/references/resttestclient.md",
+    ".agents/skills/spring-boot-testing/references/sb4-migration.md",
+    ".agents/skills/spring-boot-testing/references/test-slices-overview.md",
+    ".agents/skills/spring-boot-testing/references/testcontainers-jdbc.md",
+    ".agents/skills/spring-boot-testing/references/webmvctest.md",
+    ".agents/skills/test-gap-audit/LICENSE",
+    ".agents/skills/test-gap-audit/SKILL.md",
+    ".agents/skills/test-gap-audit/scripts/coverage_map.py",
+    ".agents/skills/webapp-testing/LICENSE",
+    ".agents/skills/webapp-testing/SKILL.md",
     ".claude/settings.local.json",
     ".codex/AGENTS.md",
     ".editorconfig",
@@ -139,7 +235,12 @@
     ".agents/skills": {
       "dirs": [
         "dev-guidelines",
-        "git-commit"
+        "git-commit",
+        "impeccable",
+        "playwright-generate-test",
+        "spring-boot-testing",
+        "test-gap-audit",
+        "webapp-testing"
       ],
       "files": []
     },
@@ -161,6 +262,192 @@
       "dirs": [],
       "files": [
         "commit-message-prompt.md"
+      ]
+    },
+    ".agents/skills/impeccable": {
+      "dirs": [
+        "agents",
+        "dsh-plugin",
+        "hermes-plugin",
+        "pi-extension",
+        "reference",
+        "scripts"
+      ],
+      "files": [
+        "LICENSE",
+        "SKILL.md"
+      ]
+    },
+    ".agents/skills/impeccable/agents": {
+      "dirs": [],
+      "files": [
+        "impeccable-asset-producer.md",
+        "impeccable-documenter.md",
+        "impeccable-finish-reviewer.md",
+        "impeccable-manual-edit-applier.md",
+        "impeccable-motion-reviewer.md"
+      ]
+    },
+    ".agents/skills/impeccable/dsh-plugin": {
+      "dirs": [
+        "locale"
+      ],
+      "files": [
+        "README.md",
+        "cordis.patch.yml",
+        "icon.svg",
+        "index.js",
+        "package.json"
+      ]
+    },
+    ".agents/skills/impeccable/dsh-plugin/locale": {
+      "dirs": [],
+      "files": [
+        "en.json"
+      ]
+    },
+    ".agents/skills/impeccable/hermes-plugin": {
+      "dirs": [],
+      "files": [
+        "__init__.py",
+        "plugin.yaml"
+      ]
+    },
+    ".agents/skills/impeccable/pi-extension": {
+      "dirs": [],
+      "files": [
+        "index.js"
+      ]
+    },
+    ".agents/skills/impeccable/reference": {
+      "dirs": [],
+      "files": [
+        "adapt.md",
+        "adapt.native.md",
+        "android.md",
+        "animate.md",
+        "audit.md",
+        "audit.native.md",
+        "bolder.md",
+        "clarify.md",
+        "colorize.md",
+        "component-review.md",
+        "craft-floor.md",
+        "craft.md",
+        "critique-rubric.md",
+        "critique.md",
+        "delight.md",
+        "distill.md",
+        "doctor.md",
+        "document.md",
+        "extract.md",
+        "generate.md",
+        "harden.md",
+        "hooks.md",
+        "init.md",
+        "ios.md",
+        "layout.md",
+        "live-setup.md",
+        "live.md",
+        "mode-operate.md",
+        "mode-persuade.md",
+        "mode-read.md",
+        "new-work-comp.md",
+        "new-work-world.md",
+        "new-work.md",
+        "onboard.md",
+        "operate.md",
+        "optimize.md",
+        "overdrive.md",
+        "polish.md",
+        "quieter.md",
+        "region-map.md",
+        "routing.md",
+        "shape.md",
+        "typeset.md",
+        "visualize.md"
+      ]
+    },
+    ".agents/skills/impeccable/scripts": {
+      "dirs": [
+        "data"
+      ],
+      "files": [
+        "VERSION",
+        "command-metadata.json",
+        "engine-checksums.txt",
+        "impeccable",
+        "impeccable.cmd",
+        "live-browser-dom.js",
+        "live-browser-ignores.js",
+        "live-browser-session.js",
+        "live-browser.js",
+        "modern-screenshot.umd.js"
+      ]
+    },
+    ".agents/skills/impeccable/scripts/data": {
+      "dirs": [],
+      "files": [
+        "font-index-failures.json",
+        "font-index.json"
+      ]
+    },
+    ".agents/skills/playwright-generate-test": {
+      "dirs": [],
+      "files": [
+        "LICENSE",
+        "SKILL.md"
+      ]
+    },
+    ".agents/skills/spring-boot-testing": {
+      "dirs": [
+        "references"
+      ],
+      "files": [
+        "LICENSE",
+        "SKILL.md"
+      ]
+    },
+    ".agents/skills/spring-boot-testing/references": {
+      "dirs": [],
+      "files": [
+        "assertj-basics.md",
+        "assertj-collections.md",
+        "context-caching.md",
+        "datajpatest.md",
+        "failsafe-integration-tests.md",
+        "instancio.md",
+        "mockitobean.md",
+        "mockmvc-classic.md",
+        "mockmvc-tester.md",
+        "restclienttest.md",
+        "resttestclient.md",
+        "sb4-migration.md",
+        "test-slices-overview.md",
+        "testcontainers-jdbc.md",
+        "webmvctest.md"
+      ]
+    },
+    ".agents/skills/test-gap-audit": {
+      "dirs": [
+        "scripts"
+      ],
+      "files": [
+        "LICENSE",
+        "SKILL.md"
+      ]
+    },
+    ".agents/skills/test-gap-audit/scripts": {
+      "dirs": [],
+      "files": [
+        "coverage_map.py"
+      ]
+    },
+    ".agents/skills/webapp-testing": {
+      "dirs": [],
+      "files": [
+        "LICENSE",
+        "SKILL.md"
       ]
     },
     ".claude": {
